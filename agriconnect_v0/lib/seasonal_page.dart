@@ -1,6 +1,6 @@
 import 'package:agriconnect_v0/theme/app_theme.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SeasonalPage extends StatefulWidget {
   const SeasonalPage({super.key});
@@ -166,7 +166,7 @@ class _SeasonalPageState extends State<SeasonalPage> {
               child: ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: filteredSeasons.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   return SeasonHistoryCard(
                     season: filteredSeasons[index],
@@ -240,7 +240,7 @@ class _SeasonalPageState extends State<SeasonalPage> {
                 color: DoctorCropColors.primaryLight,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: DoctorCropColors.primary.withOpacity(0.2),
+                  color: DoctorCropColors.primary.withValues(alpha: 0.2),
                   width: 0.8,
                 ),
               ),
@@ -284,7 +284,7 @@ class SeasonHistoryCard extends StatelessWidget {
               child: Image.network(
                 season.imageUrl,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
+                errorBuilder: (_, _, _) =>
                     Container(color: DoctorCropColors.surfaceMuted),
               ),
             ),
@@ -559,9 +559,9 @@ class _TopImage extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.black.withOpacity(0.55),
+                  Colors.black.withValues(alpha: 0.55),
                   Colors.transparent,
-                  Colors.black.withOpacity(0.70),
+                  Colors.black.withValues(alpha: 0.70),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -649,7 +649,7 @@ class _ImageBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.92),
+        color: Colors.white.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -873,7 +873,7 @@ class _YieldLineChart extends StatelessWidget {
             color: DoctorCropColors.primary,
             belowBarData: BarAreaData(
               show: true,
-              color: DoctorCropColors.primary.withOpacity(0.12),
+              color: DoctorCropColors.primary.withValues(alpha: 0.12),
             ),
           ),
           LineChartBarData(
@@ -890,7 +890,7 @@ class _YieldLineChart extends StatelessWidget {
             color: DoctorCropColors.info,
             belowBarData: BarAreaData(
               show: true,
-              color: DoctorCropColors.info.withOpacity(0.10),
+              color: DoctorCropColors.info.withValues(alpha: 0.10),
             ),
           ),
         ],
@@ -1010,8 +1010,8 @@ class _InfoCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.06),
-        border: Border.all(color: color.withOpacity(0.2)),
+        color: color.withValues(alpha: 0.06),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -1021,7 +1021,7 @@ class _InfoCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -1073,7 +1073,7 @@ class _SeasonVideoCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.12),
+            color: Colors.black.withValues(alpha: 0.12),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -1087,7 +1087,7 @@ class _SeasonVideoCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: const Text(
@@ -1109,7 +1109,7 @@ class _SeasonVideoCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 10,
                   ),
                 ],
@@ -1170,7 +1170,7 @@ class _SmallStatus extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
@@ -1311,7 +1311,7 @@ class _CreateSeasonPageState extends State<CreateSeasonPage> {
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String>(
-                  value: cropType,
+                  initialValue: cropType,
                   decoration: const InputDecoration(
                     contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   ),

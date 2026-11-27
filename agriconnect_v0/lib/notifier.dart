@@ -1,7 +1,7 @@
 // session_notifier.dart
 // ignore_for_file: non_constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SessionUser {
   final int userId;

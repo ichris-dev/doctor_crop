@@ -3,8 +3,7 @@ import 'package:agriconnect_v0/notifier.dart';
 import 'package:agriconnect_v0/registerPage.dart';
 import 'package:agriconnect_v0/theme/app_theme.dart';
 import 'package:agriconnect_v0/widget_tree.dart';
-import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
@@ -275,7 +274,7 @@ class _AgroChatListPageState extends State<AgroChatListPage> {
           border: Border.all(color: DoctorCropColors.border, width: 0.9),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -935,7 +934,7 @@ class _AgroChatConversationPageState extends State<AgroChatConversationPage> {
               : Border.all(color: DoctorCropColors.border, width: 0.9),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.025),
+              color: Colors.black.withValues(alpha: 0.025),
               blurRadius: 4,
               offset: const Offset(0, 1),
             ),
@@ -958,7 +957,7 @@ class _AgroChatConversationPageState extends State<AgroChatConversationPage> {
               msg["time"] as String,
               style: TextStyle(
                 color: isMe
-                    ? Colors.white.withOpacity(0.7)
+                    ? Colors.white.withValues(alpha: 0.7)
                     : DoctorCropColors.textMuted,
                 fontSize: 10,
               ),
@@ -979,7 +978,7 @@ class _AgroChatConversationPageState extends State<AgroChatConversationPage> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, -2),
           ),

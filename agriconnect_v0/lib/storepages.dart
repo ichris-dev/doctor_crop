@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:agriconnect_v0/notifier.dart';
 
 // ─────────────────────────────────────────────────────────────
@@ -185,7 +185,7 @@ Widget _marketCard(
                 ),
               );
             },
-            errorBuilder: (_, __, ___) => Container(
+            errorBuilder: (_, _, _) => Container(
               height: 130,
               color: DoctorCropColors.surfaceMuted,
               child: const Icon(
@@ -362,7 +362,7 @@ class StoreInfoPage extends StatelessWidget {
             border: Border.all(color: DoctorCropColors.border),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -377,7 +377,7 @@ class StoreInfoPage extends StatelessWidget {
                   color: DoctorCropColors.primaryLight,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: DoctorCropColors.primary.withOpacity(0.35),
+                    color: DoctorCropColors.primary.withValues(alpha: 0.35),
                     width: 2,
                   ),
                 ),
@@ -571,7 +571,7 @@ class StoreInfoPage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -623,7 +623,7 @@ class StoreInfoPage extends StatelessWidget {
             width: 32,
             height: 32,
             decoration: BoxDecoration(
-              color: iconColor.withOpacity(0.10),
+              color: iconColor.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, size: 16, color: iconColor),
@@ -729,7 +729,9 @@ class _ChartPainter extends CustomPainter {
       Path()
         ..moveTo(pts[0].dx, pts[0].dy)
         ..let((p) {
-          for (int i = 1; i < solid; i++) p.lineTo(pts[i].dx, pts[i].dy);
+          for (int i = 1; i < solid; i++) {
+            p.lineTo(pts[i].dx, pts[i].dy);
+          }
           return p;
         }),
       sp,
@@ -737,7 +739,9 @@ class _ChartPainter extends CustomPainter {
 
     // Fill
     final fp = Path()..moveTo(pts[0].dx, pT + h);
-    for (int i = 0; i < solid; i++) fp.lineTo(pts[i].dx, pts[i].dy);
+    for (int i = 0; i < solid; i++) {
+      fp.lineTo(pts[i].dx, pts[i].dy);
+    }
     fp
       ..lineTo(pts[solid - 1].dx, pT + h)
       ..close();
@@ -748,8 +752,8 @@ class _ChartPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            DoctorCropColors.primary.withOpacity(0.18),
-            DoctorCropColors.primary.withOpacity(0.01),
+            DoctorCropColors.primary.withValues(alpha: 0.18),
+            DoctorCropColors.primary.withValues(alpha: 0.01),
           ],
         ).createShader(Rect.fromLTWH(0, pT, size.width, h))
         ..style = PaintingStyle.fill,
@@ -800,12 +804,13 @@ class _ChartPainter extends CustomPainter {
     bool draw = true;
     while (d < dist) {
       final e = min(d + (draw ? dl : gl), dist);
-      if (draw)
+      if (draw) {
         canvas.drawLine(
           Offset(a.dx + ux * d, a.dy + uy * d),
           Offset(a.dx + ux * e, a.dy + uy * e),
           p,
         );
+      }
       d = e;
       draw = !draw;
     }
@@ -948,7 +953,7 @@ class _StoreHomePageState extends State<StoreHomePage> {
       ),
       floatingActionButton: ValueListenableBuilder<StoreSession?>(
         valueListenable: storeSessionNotifier,
-        builder: (_, store, __) {
+        builder: (_, store, _) {
           if (store == null) return const SizedBox();
           return FloatingActionButton.extended(
             onPressed: () {
@@ -1005,7 +1010,7 @@ class _StoreHomePageState extends State<StoreHomePage> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       scrollDirection: Axis.horizontal,
       itemCount: items.length,
-      separatorBuilder: (_, __) => const SizedBox(width: 12),
+      separatorBuilder: (_, _) => const SizedBox(width: 12),
       itemBuilder: (_, i) => _marketCard(
         context,
         items[i],
@@ -1043,7 +1048,7 @@ class StoreProductDetailPage extends StatelessWidget {
                 width: double.infinity,
                 height: 220,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
+                errorBuilder: (_, _, _) =>
                     Container(height: 220, color: DoctorCropColors.surfaceMuted),
               ),
               Container(
@@ -1054,7 +1059,7 @@ class StoreProductDetailPage extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      Colors.black.withOpacity(0.65),
+                      Colors.black.withValues(alpha: 0.65),
                     ],
                   ),
                 ),
@@ -1139,10 +1144,10 @@ class StoreProductDetailPage extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: DoctorCropColors.info.withOpacity(0.08),
+                    color: DoctorCropColors.info.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: DoctorCropColors.info.withOpacity(0.2),
+                      color: DoctorCropColors.info.withValues(alpha: 0.2),
                     ),
                   ),
                   child: const Row(
@@ -1229,7 +1234,7 @@ class StoreProductDetailPage extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: c.withOpacity(0.10),
+          color: c.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, size: 16, color: c),
@@ -1456,7 +1461,7 @@ class _SaleFormState extends State<_SaleForm> {
                   const SizedBox(height: 4),
                   ValueListenableBuilder<TextEditingValue>(
                     valueListenable: _qty,
-                    builder: (_, __, ___) => Text(
+                    builder: (_, _, _) => Text(
                       _total > 0 ? "$_total RWF" : "0 RWF",
                       style: TextStyle(
                         color: DoctorCropColors.textPrimary,
@@ -1712,7 +1717,9 @@ class _StoreTransactionsPageState extends State<StoreTransactionsPage> {
 
   List<_TxRecord> _filteredCustomers() {
     final Map<String, _TxRecord> seen = {};
-    for (final tx in _sales) seen.putIfAbsent(tx.customer, () => tx);
+    for (final tx in _sales) {
+      seen.putIfAbsent(tx.customer, () => tx);
+    }
     return seen.values
         .where((c) => c.customer.toLowerCase().contains(_search.toLowerCase()))
         .toList();
@@ -1780,7 +1787,7 @@ class _StoreTransactionsPageState extends State<StoreTransactionsPage> {
                           color: DoctorCropColors.primaryLight,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: DoctorCropColors.primary.withOpacity(0.2),
+                            color: DoctorCropColors.primary.withValues(alpha: 0.2),
                             width: 0.8,
                           ),
                         ),
@@ -2099,7 +2106,7 @@ class _StoreTransactionsPageState extends State<StoreTransactionsPage> {
                       },
                     ),
                   )
-                  .toList(),
+                  ,
             ],
           ),
         ),

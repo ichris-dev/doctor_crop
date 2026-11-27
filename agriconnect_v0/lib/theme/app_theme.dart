@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Doctor Crop Design System & Theme Tokens
 ///
@@ -136,7 +136,7 @@ class DoctorCropTheme {
           borderSide: const BorderSide(color: DoctorCropColors.error, width: 1.2),
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -170,7 +170,7 @@ class DoctorCropTheme {
       boxShadow: hasShadow
           ? [
               BoxShadow(
-                color: Colors.black.withOpacity(0.035),
+                color: Colors.black.withValues(alpha: 0.035),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -188,7 +188,7 @@ class DoctorCropTheme {
       ),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           blurRadius: 12,
           offset: const Offset(0, -3),
         ),

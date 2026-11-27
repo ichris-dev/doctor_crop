@@ -1,7 +1,7 @@
 import 'package:agriconnect_v0/genomePage.dart';
 import 'package:agriconnect_v0/notifier.dart';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProductDetailsPage extends StatelessWidget {
   final Product product;
@@ -172,7 +172,7 @@ class ProductDetailsPage extends StatelessWidget {
                   width: double.infinity,
                   height: 220,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
+                  errorBuilder: (_, _, _) => Container(
                     height: 220,
                     color: DoctorCropColors.surfaceMuted,
                     child: const Center(
@@ -194,7 +194,7 @@ class ProductDetailsPage extends StatelessWidget {
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        Colors.black.withOpacity(0.65),
+                        Colors.black.withValues(alpha: 0.65),
                       ],
                     ),
                   ),
@@ -305,10 +305,10 @@ class ProductDetailsPage extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: DoctorCropColors.info.withOpacity(0.08),
+                color: DoctorCropColors.info.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: DoctorCropColors.info.withOpacity(0.2),
+                  color: DoctorCropColors.info.withValues(alpha: 0.2),
                 ),
               ),
               child: Row(
@@ -317,7 +317,7 @@ class ProductDetailsPage extends StatelessWidget {
                     width: 38,
                     height: 38,
                     decoration: BoxDecoration(
-                      color: DoctorCropColors.info.withOpacity(0.12),
+                      color: DoctorCropColors.info.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
@@ -531,7 +531,7 @@ class ProductDetailsPage extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.10),
+            color: color.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, size: 18, color: color),

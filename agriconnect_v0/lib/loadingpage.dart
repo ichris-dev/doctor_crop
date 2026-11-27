@@ -1,5 +1,5 @@
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoadingPage extends StatefulWidget {
   final Future<bool> registrationFuture;
@@ -77,7 +77,7 @@ class _LoadingPageState extends State<LoadingPage>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: DoctorCropColors.primary.withOpacity(0.18),
+                        color: DoctorCropColors.primary.withValues(alpha: 0.18),
                         blurRadius: 20,
                         offset: const Offset(0, 6),
                       ),

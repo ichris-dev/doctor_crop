@@ -9,7 +9,7 @@ import 'package:agriconnect_v0/notifier.dart';
 import 'package:agriconnect_v0/seasonal_page.dart';
 import 'package:agriconnect_v0/storepages.dart';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 class WidgetTree extends StatefulWidget {
@@ -108,8 +108,8 @@ class _WidgetTreeState extends State<WidgetTree> {
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: isLoggedIn
-                                  ? DoctorCropColors.primary.withOpacity(0.3)
-                                  : DoctorCropColors.accent.withOpacity(0.3),
+                                  ? DoctorCropColors.primary.withValues(alpha: 0.3)
+                                  : DoctorCropColors.accent.withValues(alpha: 0.3),
                               width: 1.5,
                             ),
                           ),
@@ -441,7 +441,7 @@ class _WidgetTreeState extends State<WidgetTree> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: isLoggedIn
-                              ? DoctorCropColors.accentLight.withOpacity(0.4)
+                              ? DoctorCropColors.accentLight.withValues(alpha: 0.4)
                               : DoctorCropColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -520,8 +520,8 @@ class _WidgetTreeState extends State<WidgetTree> {
     final color = accentColor ?? DoctorCropColors.textSecondary;
     return InkWell(
       onTap: onTap,
-      splashColor: DoctorCropColors.primaryLight.withOpacity(0.5),
-      highlightColor: DoctorCropColors.primaryLight.withOpacity(0.2),
+      splashColor: DoctorCropColors.primaryLight.withValues(alpha: 0.5),
+      highlightColor: DoctorCropColors.primaryLight.withValues(alpha: 0.2),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
         child: Row(
@@ -530,7 +530,7 @@ class _WidgetTreeState extends State<WidgetTree> {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: (accentColor ?? DoctorCropColors.primary).withOpacity(0.08),
+                color: (accentColor ?? DoctorCropColors.primary).withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(icon, size: 18, color: color),
@@ -592,7 +592,7 @@ class _WidgetTreeState extends State<WidgetTree> {
               height: 32,
               decoration: BoxDecoration(
                 color: active
-                    ? DoctorCropColors.primary.withOpacity(0.08)
+                    ? DoctorCropColors.primary.withValues(alpha: 0.08)
                     : Colors.grey.shade100,
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -934,7 +934,7 @@ class BasicPage extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: DoctorCropColors.primary.withOpacity(0.12),
+                        color: DoctorCropColors.primary.withValues(alpha: 0.12),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),

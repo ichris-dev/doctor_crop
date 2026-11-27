@@ -2,7 +2,7 @@
 
 import 'dart:convert';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 const String _kWsUrl = "ws://192.168.50.36:8000/chat";
@@ -287,7 +287,7 @@ class _GenomeAIPageState extends State<GenomeAIPage> {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: DoctorCropColors.primary.withOpacity(0.18),
+                color: DoctorCropColors.primary.withValues(alpha: 0.18),
                 blurRadius: 18,
                 offset: const Offset(0, 6),
               ),
@@ -348,7 +348,7 @@ class _GenomeAIPageState extends State<GenomeAIPage> {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: (s["color"] as Color).withOpacity(0.10),
+                    color: (s["color"] as Color).withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
@@ -426,7 +426,7 @@ class _GenomeAIPageState extends State<GenomeAIPage> {
                     : Border.all(color: DoctorCropColors.border, width: 0.9),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.025),
+                    color: Colors.black.withValues(alpha: 0.025),
                     blurRadius: 4,
                     offset: const Offset(0, 1),
                   ),
@@ -480,12 +480,12 @@ class _GenomeAIPageState extends State<GenomeAIPage> {
                 tween: Tween(begin: 0.3, end: 1.0),
                 duration: Duration(milliseconds: 500 + i * 160),
                 curve: Curves.easeInOut,
-                builder: (_, v, __) => Container(
+                builder: (_, v, _) => Container(
                   margin: const EdgeInsets.symmetric(horizontal: 3),
                   width: 6.5,
                   height: 6.5,
                   decoration: BoxDecoration(
-                    color: DoctorCropColors.primary.withOpacity(v),
+                    color: DoctorCropColors.primary.withValues(alpha: v),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -506,7 +506,7 @@ class _GenomeAIPageState extends State<GenomeAIPage> {
       ),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.03),
+          color: Colors.black.withValues(alpha: 0.03),
           blurRadius: 8,
           offset: const Offset(0, -2),
         ),

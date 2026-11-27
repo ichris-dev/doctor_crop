@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:agriconnect_v0/notifier.dart';
 import 'package:agriconnect_v0/product_details.dart';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
 class HomeMarketplacePage extends StatefulWidget {
@@ -101,7 +101,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.18),
+                        color: Colors.black.withValues(alpha: 0.18),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),
@@ -282,7 +282,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
                 border: Border.all(color: DoctorCropColors.border, width: 0.9),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.02),
+                    color: Colors.black.withValues(alpha: 0.02),
                     blurRadius: 6,
                     offset: const Offset(0, 2),
                   ),
@@ -334,7 +334,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
               color: DoctorCropColors.primaryLight,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: DoctorCropColors.primary.withOpacity(0.2),
+                color: DoctorCropColors.primary.withValues(alpha: 0.2),
                 width: 0.9,
               ),
             ),
@@ -378,7 +378,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
                 boxShadow: selected
                     ? [
                         BoxShadow(
-                          color: DoctorCropColors.primary.withOpacity(0.25),
+                          color: DoctorCropColors.primary.withValues(alpha: 0.25),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -456,7 +456,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (context, index) => _productCard(items[index]),
       ),
     );
@@ -506,7 +506,7 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
                       ),
                     );
                   },
-                  errorBuilder: (_, __, ___) => Container(
+                  errorBuilder: (_, _, _) => Container(
                     height: 145,
                     color: DoctorCropColors.surfaceMuted,
                     child: const Center(
@@ -528,11 +528,11 @@ class _HomeMarketplacePageState extends State<HomeMarketplacePage> {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.92),
+                      color: Colors.white.withValues(alpha: 0.92),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
+                          color: Colors.black.withValues(alpha: 0.08),
                           blurRadius: 4,
                         ),
                       ],

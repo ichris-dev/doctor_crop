@@ -1,6 +1,6 @@
 import 'package:agriconnect_v0/theme/app_theme.dart';
 import 'package:agriconnect_v0/widget_tree.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,8 +42,8 @@ class _SplashScreenState extends State<SplashScreen>
           context,
           PageRouteBuilder(
             transitionDuration: const Duration(milliseconds: 500),
-            pageBuilder: (_, __, ___) => const WidgetTree(),
-            transitionsBuilder: (_, animation, __, child) {
+            pageBuilder: (_, _, _) => const WidgetTree(),
+            transitionsBuilder: (_, animation, _, child) {
               return FadeTransition(opacity: animation, child: child);
             },
           ),
@@ -73,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen>
               height: 260,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: DoctorCropColors.primary.withOpacity(0.18),
+                color: DoctorCropColors.primary.withValues(alpha: 0.18),
               ),
             ),
           ),
@@ -85,7 +85,7 @@ class _SplashScreenState extends State<SplashScreen>
               height: 240,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: DoctorCropColors.accent.withOpacity(0.12),
+                color: DoctorCropColors.accent.withValues(alpha: 0.12),
               ),
             ),
           ),
@@ -113,7 +113,7 @@ class _SplashScreenState extends State<SplashScreen>
                         borderRadius: BorderRadius.circular(28),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF22C55E).withOpacity(0.35),
+                            color: const Color(0xFF22C55E).withValues(alpha: 0.35),
                             blurRadius: 30,
                             offset: const Offset(0, 12),
                           ),
@@ -160,16 +160,16 @@ class _SplashScreenState extends State<SplashScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.08),
+                        color: Colors.white.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.white.withOpacity(0.12)),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
                       ),
                       child: Text(
                         'Smart Crop Health & Farmer Market',
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
-                          color: Colors.white.withOpacity(0.85),
+                          color: Colors.white.withValues(alpha: 0.85),
                           letterSpacing: 0.2,
                         ),
                       ),
@@ -196,7 +196,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Text(
                 'AI-Powered Agricultural Intelligence',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.35),
+                  color: Colors.white.withValues(alpha: 0.35),
                   fontSize: 11,
                   letterSpacing: 0.5,
                 ),

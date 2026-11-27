@@ -1,5 +1,5 @@
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui' as ui;
 import 'dart:convert';
 import 'package:http/http.dart' as http;
@@ -17,17 +17,20 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
 
   Map<String, dynamic> _decodeWeatherCode(int code) {
     if (code == 0) return {"icon": Icons.wb_sunny_rounded, "label": "Clear Sky"};
-    if (code <= 2)
+    if (code <= 2) {
       return {"icon": Icons.wb_cloudy_rounded, "label": "Partly Cloudy"};
+    }
     if (code <= 3) return {"icon": Icons.cloud_rounded, "label": "Overcast"};
     if (code <= 49) return {"icon": Icons.foggy, "label": "Morning Fog"};
     if (code <= 59) return {"icon": Icons.grain_rounded, "label": "Light Drizzle"};
     if (code <= 69) return {"icon": Icons.grain_rounded, "label": "Moderate Rain"};
     if (code <= 79) return {"icon": Icons.ac_unit_rounded, "label": "Cold Dew / Snow"};
-    if (code <= 82)
+    if (code <= 82) {
       return {"icon": Icons.grain_rounded, "label": "Rain Showers"};
-    if (code <= 99)
+    }
+    if (code <= 99) {
       return {"icon": Icons.thunderstorm_rounded, "label": "Thunderstorm"};
+    }
     return {"icon": Icons.cloud_rounded, "label": "Mild Weather"};
   }
 
@@ -258,7 +261,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: DoctorCropColors.primaryDark.withOpacity(0.25),
+            color: DoctorCropColors.primaryDark.withValues(alpha: 0.25),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -283,7 +286,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.12),
+                        color: Colors.white.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Row(
@@ -308,7 +311,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
                     Text(
                       _todayDate(),
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -357,7 +360,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
                           Text(
                             "Favorable agricultural conditions today",
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.65),
+                              color: Colors.white.withValues(alpha: 0.65),
                               fontSize: 11.5,
                             ),
                           ),
@@ -390,9 +393,9 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withOpacity(0.12), width: 0.8),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.12), width: 0.8),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -401,7 +404,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
             const SizedBox(height: 5),
             Text(
               label,
-              style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 10),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 10),
             ),
             const SizedBox(height: 2),
             Text(
@@ -466,7 +469,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
         scrollDirection: Axis.horizontal,
         itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
         itemBuilder: (_, i) {
           final it = items[i];
           final wet = it.precip > 50;
@@ -617,10 +620,10 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: r.color.withOpacity(0.45), width: 1.0),
+            border: Border.all(color: r.color.withValues(alpha: 0.45), width: 1.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.08),
+                color: Colors.black.withValues(alpha: 0.08),
                 blurRadius: 4,
                 offset: const Offset(0, 2),
               ),
@@ -650,7 +653,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
             ],
           ),
         ),
-        Container(width: 1.5, height: 6, color: r.color.withOpacity(0.55)),
+        Container(width: 1.5, height: 6, color: r.color.withValues(alpha: 0.55)),
         Container(
           width: 5,
           height: 5,
@@ -740,8 +743,8 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
                     painter: _PrecipLinePainter(
                       data: data,
                       lineColor: DoctorCropColors.primary,
-                      fillColorTop: DoctorCropColors.primary.withOpacity(0.20),
-                      fillColorBottom: DoctorCropColors.primary.withOpacity(0.01),
+                      fillColorTop: DoctorCropColors.primary.withValues(alpha: 0.20),
+                      fillColorBottom: DoctorCropColors.primary.withValues(alpha: 0.01),
                       gridColor: DoctorCropColors.border,
                     ),
                   ),
@@ -822,7 +825,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
             height: 140,
             width: double.infinity,
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) =>
+            errorBuilder: (_, _, _) =>
                 Container(height: 140, color: DoctorCropColors.surfaceMuted),
           ),
           Padding(
@@ -838,7 +841,7 @@ class _WeatherForecastPageState extends State<WeatherForecastPage> {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: n.accentColor.withOpacity(0.12),
+                        color: n.accentColor.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -987,12 +990,12 @@ class _RwandaMapPainter extends CustomPainter {
     canvas.drawPath(
       lakePath,
       Paint()
-        ..color = const Color(0xFF94A3B8).withOpacity(0.65)
+        ..color = const Color(0xFF94A3B8).withValues(alpha: 0.65)
         ..style = PaintingStyle.fill,
     );
 
     final divP = Paint()
-      ..color = const Color(0xFF15803D).withOpacity(0.35)
+      ..color = const Color(0xFF15803D).withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85;
     canvas.drawLine(

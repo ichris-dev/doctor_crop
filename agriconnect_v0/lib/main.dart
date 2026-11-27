@@ -1,6 +1,6 @@
 import 'package:agriconnect_v0/splash_screen.dart';
 import 'package:agriconnect_v0/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 void main() async {
